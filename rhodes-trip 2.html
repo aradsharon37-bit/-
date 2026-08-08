@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>רודוס • 3 ימים בין ים אזמרגד לעיר האבירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --aegean:#0f3d5c;
+    --aegean-deep:#0a2c44;
+    --whitewash:#fbf7ee;
+    --paper:#f4efe2;
+    --turquoise:#2f9c95;
+    --gold:#e7a33e;
+    --terracotta:#b85c38;
+    --ink:#1b2a32;
+    --ink-soft:#4a5b63;
+    --line: rgba(15,61,92,0.15);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--whitewash);
+    color:var(--ink);
+    font-family:'Heebo',sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Frank Ruhl Libre', serif;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- textured background ---------- */
+  .whitewash-bg{
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(47,156,149,0.05), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(231,163,62,0.07), transparent 35%),
+      radial-gradient(circle at 50% 90%, rgba(184,92,56,0.05), transparent 40%);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:linear-gradient(180deg, var(--aegean-deep) 0%, var(--aegean) 55%, #14567e 100%);
+    color:var(--whitewash);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:8vh 6vw 12vh;
+  }
+  .hero .sun{
+    position:absolute;
+    top:-140px; left:50%; transform:translateX(-50%);
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, var(--gold) 0%, rgba(231,163,62,0.35) 45%, transparent 70%);
+    filter:blur(2px);
+  }
+  .hero .waves{
+    position:absolute; bottom:0; left:0; width:100%; line-height:0;
+  }
+  .hero-eyebrow{
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--gold);
+    margin-bottom:1.4rem;
+    font-weight:500;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    font-weight:900;
+    margin:0 0 1rem;
+    position:relative; z-index:2;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero p.lede{
+    max-width:560px;
+    font-size:clamp(1rem,2.2vw,1.25rem);
+    color:rgba(251,247,238,0.85);
+    position:relative; z-index:2;
+    margin:0 0 2.4rem;
+  }
+  .hero .base-card{
+    position:relative; z-index:2;
+    background:rgba(251,247,238,0.08);
+    border:1px solid rgba(251,247,238,0.25);
+    backdrop-filter:blur(6px);
+    border-radius:18px;
+    padding:1.4rem 1.8rem;
+    display:flex;
+    gap:2.2rem;
+    flex-wrap:wrap;
+    justify-content:center;
+    font-size:0.92rem;
+  }
+  .hero .base-card .stat b{
+    display:block; font-family:'Frank Ruhl Libre',serif; font-size:1.05rem; color:var(--gold); margin-bottom:0.15rem;
+  }
+  .hero .base-card .stat{color:rgba(251,247,238,0.85);}
+  .hero .base-card .divider{width:1px; background:rgba(251,247,238,0.25);}
+
+  /* ---------- SUN ARC SIGNATURE ---------- */
+  .arc-wrap{
+    position:relative; z-index:2; margin-top:3rem; width:min(560px,90%);
+  }
+  .arc-wrap svg{width:100%; height:auto; display:block;}
+  .arc-label{
+    display:flex; justify-content:space-between; font-size:0.75rem; color:rgba(251,247,238,0.6);
+    margin-top:0.4rem; letter-spacing:0.05em;
+  }
+
+  /* ---------- NAV ---------- */
+  .day-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,247,238,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:center;
+    gap:clamp(0.4rem,3vw,2.2rem);
+    padding:0.9rem 1rem;
+    font-size:0.88rem;
+  }
+  .day-nav a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:0.35rem 0.7rem;
+    border-radius:999px;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .day-nav a:hover{ background:rgba(47,156,149,0.12); color:var(--turquoise); }
+
+  /* ---------- INTRO / BASE SECTION ---------- */
+  .intro{
+    max-width:920px; margin:0 auto; padding:5.5rem 6vw 3rem; text-align:center;
+  }
+  .intro .kicker{
+    color:var(--terracotta); letter-spacing:0.3em; text-transform:uppercase; font-size:0.72rem; font-weight:600; margin-bottom:1rem;
+  }
+  .intro h2{ font-size:clamp(1.7rem,3.6vw,2.4rem); margin:0 0 1.2rem; color:var(--aegean-deep);}
+  .intro p{ color:var(--ink-soft); max-width:640px; margin:0 auto; font-size:1.02rem;}
+  .rhythm-strip{
+    max-width:920px; margin:2.5rem auto 0; padding:0 6vw;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
+  }
+  .rhythm-card{
+    background:var(--paper); border-radius:14px; padding:1.3rem 1.2rem; text-align:center; border:1px solid var(--line);
+  }
+  .rhythm-card .ic{font-size:1.5rem; margin-bottom:0.5rem;}
+  .rhythm-card h4{margin:0 0 0.3rem; font-size:0.95rem; font-family:'Frank Ruhl Libre',serif; color:var(--aegean-deep);}
+  .rhythm-card p{margin:0; font-size:0.83rem; color:var(--ink-soft);}
+
+  /* ---------- DAY SECTION ---------- */
+  .day{
+    padding:5rem 6vw 4rem;
+    position:relative;
+  }
+  .day:nth-of-type(odd){ background:var(--paper); }
+  .day-head{
+    max-width:960px; margin:0 auto 3rem; text-align:center;
+  }
+  .day-tag{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--turquoise); font-weight:700; margin-bottom:1rem;
+  }
+  .day-tag .num{
+    width:26px; height:26px; border-radius:50%; background:var(--turquoise); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-family:'Heebo',sans-serif;
+  }
+  .day-head h2{
+    font-size:clamp(1.9rem,4.2vw,2.7rem); margin:0 0 0.6rem; color:var(--aegean-deep);
+  }
+  .day-head .sub{ color:var(--ink-soft); font-size:1rem; }
+
+  /* sun-arc per day */
+  .day-arc{ max-width:640px; margin:1.6rem auto 0; }
+  .day-arc svg{width:100%; height:auto;}
+
+  /* timeline */
+  .timeline{
+    max-width:780px; margin:3rem auto 0;
+    position:relative;
+    padding-inline-start:2.4rem;
+  }
+  .timeline::before{
+    content:''; position:absolute; top:6px; bottom:6px; right:0.55rem;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 12px);
+  }
+  .item{ position:relative; padding:0 0 2.4rem; }
+  .item:last-child{padding-bottom:0;}
+  .item::before{
+    content:''; position:absolute; right:calc(0.55rem - 5px); top:6px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--whitewash); border:2px solid var(--terracotta);
+  }
+  .day:nth-of-type(odd) .item::before{ background:var(--paper); }
+  .item .time{
+    font-family:'Frank Ruhl Libre',serif; font-weight:700; color:var(--terracotta); font-size:1rem; margin-bottom:0.25rem;
+  }
+  .item h3{
+    margin:0 0 0.4rem; font-size:1.15rem; color:var(--aegean-deep); font-weight:700;
+  }
+  .item p{ margin:0; color:var(--ink-soft); font-size:0.95rem; }
+
+  /* ---------- restaurant cards ---------- */
+  .dine{
+    max-width:780px; margin:1rem auto 0;
+    background:linear-gradient(135deg, var(--aegean-deep), var(--aegean));
+    border-radius:20px; padding:2.2rem clamp(1.2rem,4vw,2.6rem);
+    color:var(--whitewash);
+  }
+  .dine .dine-kicker{
+    font-size:0.72rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:1.2rem;
+  }
+  .dine-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; }
+  @media (max-width:640px){ .dine-grid{grid-template-columns:1fr;} .rhythm-strip{grid-template-columns:1fr;} }
+  .dine-item h4{
+    font-family:'Frank Ruhl Libre',serif; font-size:1.15rem; margin:0 0 0.5rem; color:#fff;
+  }
+  .dine-item p{ font-size:0.88rem; color:rgba(251,247,238,0.78); margin:0 0 0.6rem;}
+  .dine-item .contact{
+    font-size:0.82rem; color:var(--gold); direction:ltr; display:inline-block; unicode-bidi:embed;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--aegean-deep); color:rgba(251,247,238,0.85);
+    padding:4rem 6vw 3rem; text-align:center;
+  }
+  footer h3{ font-family:'Frank Ruhl Libre',serif; color:#fff; font-size:1.5rem; margin:0 0 1rem;}
+  footer p{ max-width:600px; margin:0 auto 1.6rem; font-size:0.95rem; color:rgba(251,247,238,0.7);}
+  footer .signoff{
+    font-family:'Frank Ruhl Libre',serif; font-style:italic; color:var(--gold); font-size:1.15rem; margin-top:1.6rem;
+  }
+  .wave-divider{ line-height:0; }
+</style>
+</head>
+<body class="whitewash-bg">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="sun"></div>
+    <div class="hero-eyebrow">רודוס · יוון</div>
+    <h1>שלושה ימים <em>יווניים</em><br>מתוקים כמו לוקומי</h1>
+    <p class="lede">מווילה פרטית ליד קולימביה, דרך מפרצים באזמרגד ולב טורקיז, ועד לסמטאות האבן של העיר העתיקה — לו"ז מלא לשלושה ימים ברודוס.</p>
+
+    <div class="base-card">
+      <div class="stat"><b>הבית שלנו</b>Luxury Villa Trapezia</div>
+      <div class="divider"></div>
+      <div class="stat"><b>איפה</b>אזור אפאנטו / קולימביה</div>
+      <div class="divider"></div>
+      <div class="stat"><b>הקצב</b>בוקר איטי בוילה · צהריים בים · ערב בחוץ</div>
+    </div>
+
+    <div class="arc-wrap">
+      <svg viewBox="0 0 560 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 130 C 20 30, 540 30, 540 130" stroke="rgba(251,247,238,0.35)" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <circle cx="280" cy="34" r="9" fill="#E7A33E"/>
+        <circle cx="20" cy="130" r="4" fill="#FBF7EE"/>
+        <circle cx="540" cy="130" r="4" fill="#FBF7EE"/>
+      </svg>
+      <div class="arc-label"><span>09:00 קימה</span><span>שיא היום</span><span>21:00 ארוחת ערב</span></div>
+    </div>
+  </header>
+
+  <!-- ================= NAV ================= -->
+  <nav class="day-nav">
+    <a href="#intro">קצב הטיול</a>
+    <a href="#day1">א׳ · מפרץ הלב</a>
+    <a href="#day2">ב׳ · חוף וטבע</a>
+    <a href="#day3">ג׳ · העיר העתיקה</a>
+  </nav>
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro" id="intro">
+    <div class="kicker">איך בנוי כל יום</div>
+    <h2>לו״ז רך, לא צפוף</h2>
+    <p>כל יום נפתח לאט בוילה, ממשיך לים או לאתר מרכזי בשעות הצהריים, ומסתיים בהתרעננות קצרה לפני ערב בחוץ. אין דדליינים — רק כיוון כללי ליום מושלם.</p>
+
+    <div class="rhythm-strip">
+      <div class="rhythm-card">
+        <div class="ic">☕</div>
+        <h4>09:00–12:00</h4>
+        <p>בוקר איטי בוילה — קפה, בריכה ואיזי</p>
+      </div>
+      <div class="rhythm-card">
+        <div class="ic">🌊</div>
+        <h4>12:00–16:00</h4>
+        <p>ים, טבע או אתר מרכזי באי</p>
+      </div>
+      <div class="rhythm-card">
+        <div class="ic">🌅</div>
+        <h4>17:00–21:00+</h4>
+        <p>התרעננות בוילה ואז ערב בחוץ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DAY 1 ================= -->
+  <section class="day" id="day1">
+    <div class="day-head">
+      <div class="day-tag"><span class="num">1</span>יום ראשון</div>
+      <h2>דרום האי — מפרץ הלב והכפר הלבן</h2>
+      <div class="sub">St. Paul's Bay · לינדוס · ארוחת גג מול המצודה</div>
+      <div class="day-arc">
+        <svg viewBox="0 0 560 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 80 C 10 15, 550 15, 550 80" stroke="rgba(15,61,92,0.18)" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <circle cx="160" cy="26" r="6" fill="#2F9C95"/>
+          <circle cx="330" cy="17" r="6" fill="#E7A33E"/>
+          <circle cx="480" cy="35" r="6" fill="#B85C38"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="time">09:00 – 12:00</div>
+        <h3>בוקר באיזי בוילה</h3>
+        <p>ארוחת בוקר ארוכה, מוזיקה וטבילה בבריכה של הוילה — בלי לשים שעון עצר.</p>
+      </div>
+      <div class="item">
+        <div class="time">12:00 – 12:30</div>
+        <h3>נסיעה דרומה</h3>
+        <p>כ-25 דקות נסיעה אל מפרץ סנט פול (St. Paul's Bay), אחד הנופים המצולמים ביותר באי.</p>
+      </div>
+      <div class="item">
+        <div class="time">12:30 – 15:30</div>
+        <h3>מפרץ בצורת לב</h3>
+        <p>מפרץ טורקיז יפהפה עם מים צלולים ורגועים — מושלם לשחייה, שנירקול ותמונות. ארוחת צהריים קלה או שייקים בסביבה.</p>
+      </div>
+      <div class="item">
+        <div class="time">15:30 – 17:30</div>
+        <h3>הפסקת התרעננות</h3>
+        <p>חזרה לווילה טרפזיה למנוחה, מקלחות והתארגנות לערב בלי לחץ.</p>
+      </div>
+      <div class="item">
+        <div class="time">17:30 – 21:00</div>
+        <h3>ערב קסום בלינדוס</h3>
+        <p>שיטוט בסמטאות הלבנות הציוריות של לינדוס, עם זמן להציץ בבוטיקים המקומיים — שמלות קיץ, בגדי ים, תכשיטים ואביזרים בסגנון בוהו-שיק.</p>
+      </div>
+      <div class="item">
+        <div class="time">21:00 ואילך</div>
+        <h3>ארוחת ערב על הגג</h3>
+        <p>ארוחה חגיגית מול נוף המצודה המוארת. חזרה לוילה בלילה.</p>
+      </div>
+    </div>
+
+    <div class="dine">
+      <div class="dine-kicker">איפה אוכלים בלינדוס</div>
+      <div class="dine-grid">
+        <div class="dine-item">
+          <h4>Mythos All Day Restaurant</h4>
+          <p>גג פנורמי המשקיף ישירות על האקרופוליס והמפרץ, ממש בכיכר המרכזית של לינדוס — קל מאוד למצוא.</p>
+          <span class="contact">הזמנת שולחן דרך אתר הבית</span>
+        </div>
+        <div class="dine-item">
+          <h4>Dionysos Restaurant</h4>
+          <p>אחת ממסעדות הגג הוותיקות והאהובות בלינדוס. אווירה נהדרת, שירות אישי ומנות ים-תיכוניות מעולות.</p>
+          <span class="contact">הזמנה דרך טופס באתר</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DAY 2 ================= -->
+  <section class="day" id="day2">
+    <div class="day-head">
+      <div class="day-tag"><span class="num">2</span>יום שני</div>
+      <h2>צפון ומערב האי — חוף הבית, טבע ושופינג</h2>
+      <div class="sub">קולימביה / אפאנטו · עמק הפרפרים · העיר החדשה</div>
+      <div class="day-arc">
+        <svg viewBox="0 0 560 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 80 C 10 15, 550 15, 550 80" stroke="rgba(15,61,92,0.18)" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <circle cx="150" cy="27" r="6" fill="#2F9C95"/>
+          <circle cx="300" cy="16" r="6" fill="#2F9C95"/>
+          <circle cx="450" cy="30" r="6" fill="#E7A33E"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="time">09:00 – 12:00</div>
+        <h3>בוקר רגוע בוילה</h3>
+        <p>התעוררות מאוחרת וזמן איכות יחד, בלי תוכניות.</p>
+      </div>
+      <div class="item">
+        <div class="time">12:00 – 14:30</div>
+        <h3>ים בחוף הבית</h3>
+        <p>נסיעה קצרצרה לחוף הקרוב לוילה — חוף קולימביה (Kolymbia) או חוף אפאנטו (Afandou). שמש, קריאה ושחייה.</p>
+      </div>
+      <div class="item">
+        <div class="time">14:30 – 16:00</div>
+        <h3>התארגנות ומקלחות</h3>
+        <p>חזרה לוילה, ארוחת צהריים קלה ומקלחות.</p>
+      </div>
+      <div class="item">
+        <div class="time">16:00 – 17:30</div>
+        <h3>עמק הפרפרים</h3>
+        <p>נסיעה של כ-30 דקות לפנים האי. הליכה קלילה, מוצלת וקרירה לאורך נחלים וגשרי עץ, בין צמחייה עשירה — פוטוגנית ולא מעייפת.</p>
+      </div>
+      <div class="item">
+        <div class="time">17:30 – 20:30</div>
+        <h3>שופינג בעיר החדשה</h3>
+        <p>סיבוב קניות מרוכז בכיכר קפריסין והרחובות סביבה — סניפי זארה, ברשקה, פול אנד בר, סטרדיוריוס, H&amp;M ועוד.</p>
+      </div>
+      <div class="item">
+        <div class="time">20:30 ואילך</div>
+        <h3>ארוחת ערב קלילה</h3>
+        <p>המבורגר או פיצה שוות בעיר החדשה (כמו Sergio's Downtown), או חזרה לטברנה מקומית ליד הוילה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DAY 3 ================= -->
+  <section class="day" id="day3">
+    <div class="day-head">
+      <div class="day-tag"><span class="num">3</span>יום שלישי</div>
+      <h2>מזרח האי — מפרץ האזמרגד וקסם ימי הביניים</h2>
+      <div class="sub">Anthony Quinn Bay · העיר העתיקה של רודוס · ארוחת פרידה חגיגית</div>
+      <div class="day-arc">
+        <svg viewBox="0 0 560 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 80 C 10 15, 550 15, 550 80" stroke="rgba(15,61,92,0.18)" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <circle cx="170" cy="24" r="6" fill="#2F9C95"/>
+          <circle cx="360" cy="16" r="6" fill="#B85C38"/>
+          <circle cx="500" cy="40" r="6" fill="#E7A33E"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="time">09:00 – 12:00</div>
+        <h3>פותחות את הבוקר באיזי</h3>
+        <p>קפה לאימהות, בריכה והתארגנות לבנות.</p>
+      </div>
+      <div class="item">
+        <div class="time">12:00 – 14:30</div>
+        <h3>מפרץ אנתוני קווין</h3>
+        <p>נסיעה של כ-12 דקות צפונה, אל אחד הלוקיישנים המפורסמים והיפים באי — מפרץ קטן מוקף סלעים עם מים בגוון ירוק-אזמרגד מדהים. זמן מושלם לצילומים, שיזוף ושנירקול.</p>
+      </div>
+      <div class="item">
+        <div class="time">14:30 – 16:30</div>
+        <h3>הפסקת התרעננות אחרונה</h3>
+        <p>חזרה לוילה, שטיפת המלח מהים, מנוחה קלה והתארגנות ליציאת הערב.</p>
+      </div>
+      <div class="item">
+        <div class="time">16:30 – 20:00</div>
+        <h3>סיור בעיר העתיקה של רודוס</h3>
+        <p>נסיעה לעיר המבוצרת (אתר מורשת עולמית של אונסק"ו). שיטוט חווייתי ב"רחוב האבירים", סמטאות האבן וכיכר היפוקרטס — אווירה היסטורית מדהימה, חנויות קטנות, קוסמטיקה טבעית מקומית ותכשיטים מיוחדים.</p>
+      </div>
+      <div class="item">
+        <div class="time">20:00 ואילך</div>
+        <h3>ארוחת ערב חגיגית לסיום הטיול</h3>
+        <p>ארוחה באחת החצרות הקסומות או המרפסות בתוך חומות העיר העתיקה. חזרה לוילה לאריזות והתארגנות לטיסה.</p>
+      </div>
+    </div>
+
+    <div class="dine">
+      <div class="dine-kicker">איפה אוכלים בעיר העתיקה</div>
+      <div class="dine-grid">
+        <div class="dine-item">
+          <h4>Mama Sofia</h4>
+          <p>מוסד קולינרי משפחתי מוכר, ממש ליד מגדל השעון. חצר פנימית היסטורית, אווירה קסומה ואוכל יווני מסורתי ברמה הגבוהה ביותר.</p>
+          <span class="contact">+30 2241 024469</span>
+        </div>
+        <div class="dine-item">
+          <h4>at Thomas</h4>
+          <p>טברנה אותנטית ומשפחתית על מרפסת מקסימה ליד חומות העיר העתיקה. פחות עמוסה ורועשת — מעולה לארוחת ערב רגועה וטעימה.</p>
+          <span class="contact">+30 2241 073557 · מומלץ להזמין שעות מראש</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <h3>עוד כמה טיפים לדרך</h3>
+    <p>יש עוד המלצות על בתי קפה שווים בעיר החדשה ליד אזורי השופינג, וגם כמה טיפים לנסיעה עם הרכב השכור — פשוט תשאלו במקום.</p>
+    <div class="signoff">שתהיה חופשה מהממת, וטיסה נעימה! ☀️</div>
+  </footer>
+
+</body>
+</html>
